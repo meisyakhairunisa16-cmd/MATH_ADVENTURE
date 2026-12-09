@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MET ADVENTURE - Math Quest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>⚔️ MET ADVENTURE</h1>
+        <p>Petualangan Seru Menjelajahi Dunia Matematika!</p>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Selamat Datang, Petualang!</h2>
+            <p>Siap menjelajahi dunia matematika dan menyelesaikan tantangan?</p>
+            <button id="startButton">MULAI PETUALANGAN</button>
+        </section>
+
+        <section id="worlds" hidden>
+            <h2>Pilih Dunia Petualanganmu</h2>
+            <div id="worldList"></div>
+        </section>
+
+<section id="sequenceLevels" hidden>
+    <h2>🏝️ SEQUENCE ISLAND</h2>
+    <p>Pilih gerbang tantanganmu dan taklukkan dunia Deret Aritmetika!</p>
+    <div id="levelList"></div>
+    <button id="backToWorlds">Kembali ke Peta Dunia</button>
+</section>
+
+        <section id="game" hidden>
+            <h2 id="levelTitle"></h2>
+            <p id="question"></p>
+            <div id="answerOptions"></div>
+            <p id="feedback" aria-live="polite"></p>
+            <button id="nextButton" hidden>Soal Berikutnya</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MET ADVENTURE | Learn Math Through Adventure</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+<!-- METY CHARACTER -->
+<div id="mety-character" onclick="toggleMety()" style="
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:9999;
+  cursor:pointer;
+  text-align:center;
+">
+  <div style="
+    background:#ffffff;
+    border:3px solid #a78bfa;
+    border-radius:50%;
+    width:65px;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    box-shadow:0 4px 12px #0002;
+  ">🧙🏻‍♀️</div>
+  <span style="
+    color:#6d28d9;
+    font-weight:bold;
+    font-size:13px;
+    background:white;
+    padding:3px 9px;
+    border-radius:10px;
+  ">Mety</span>
+</div>
+
+<!-- METY CHAT -->
+<div id="mety-chat" style="
+  display:none;
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:290px;
+  max-width:calc(100vw - 40px);
+  background:#ffffff;
+  border:2px solid #a78bfa;
+  border-radius:18px;
+  padding:14px;
+  z-index:10000;
+  font-family:Arial,sans-serif;
+  box-shadow:0 5px 20px #0003;
+  box-sizing:border-box;
+">
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+  ">
+    <b style="color:#6d28d9;font-size:17px;">
+      🧙🏻‍♀️ Mety AI
+    </b>
+    <button onclick="toggleMety()" style="
+      border:none;
+      background:#ede9fe;
+      color:#5b21b6;
+      border-radius:8px;
+      padding:5px 10px;
+      cursor:pointer;
+      font-size:17px;
+    ">✕</button>
+  </div>
+
+  <div id="mety-messages" style="
+    height:190px;
+    overflow-y:auto;
+    background:#f5f3ff;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
+    color:#222222;
+    font-size:14px;
+    line-height:1.5;
+  ">
+    <p><b style="color:#6d28d9;">Mety:</b>
+    Halo, Petualang! Mau belajar matematika apa hari ini?</p>
+  </div>
+
+  <input
+    id="mety-question"
+    type="text"
+    placeholder="Tulis pertanyaanmu..."
+    style="
+      width:100%;
+      box-sizing:border-box;
+      padding:11px;
+      border:1px solid #a78bfa;
+      border-radius:9px;
+      color:#222222;
+      background:#ffffff;
+      outline:none;
+    "
+  >
+
+  <button onclick="askMety()" style="
+    width:100%;
+    margin-top:8px;
+    padding:11px;
+    background:#8b5cf6;
+    color:white;
+    border:none;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+  ">Kirim ✨</button>
+</div>
+<!-- AKHIR METY CHAT -->
+
+</body>
+</html>
